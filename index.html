@@ -1,122 +1,89 @@
 <!doctype html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#172554">
-<title>Mijn Werkuren</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b3d">
+<title>SportTrack</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
 <style>
-:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f5f7fb}
-*{box-sizing:border-box}body{margin:0;padding:18px;max-width:760px;margin-inline:auto}
-header{padding:26px 24px;border-radius:24px;background:linear-gradient(135deg,#172554,#263f83);color:#fff;margin-bottom:18px;box-shadow:0 12px 30px #17255420}
-h1{margin:0 0 7px;font-size:28px;letter-spacing:-.7px}header p{margin:0;color:#dbeafe;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.card,.panel{background:#fff;border:1px solid #e8edf5;border-radius:19px;padding:17px;box-shadow:0 5px 18px #192a4b09}
-.card small{display:block;color:#718096;margin-bottom:8px;font-size:12px;font-weight:650}.value{font-size:25px;font-weight:780;letter-spacing:-.5px;color:#172554}
-.panel{margin-bottom:15px}h2{font-size:17px;margin:0 0 14px}form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{font-size:12px;font-weight:700;color:#526078}
-input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dce3ee;border-radius:12px;font:inherit;background:#fbfcfe;color:#172033;outline:none}
-input:focus{border-color:#6484d8;box-shadow:0 0 0 3px #4169c81f}
-button{border:0;border-radius:12px;padding:13px 15px;font:inherit;font-weight:700;cursor:pointer}
-.primary{background:#2454c6;color:white;grid-column:1/-1;box-shadow:0 5px 12px #2454c629}
-.muted{background:#edf1f8;color:#24324a}.delete{background:#fff0f0;color:#a52a2a;padding:8px 10px;font-size:12px}
-.entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eef1f6}
-.entry:last-child{border-bottom:0}.entry strong{display:block;font-size:14px}.entry small{color:#718096;font-size:12px}
-.entry-right{text-align:right;white-space:nowrap}.empty{color:#718096;font-size:14px}
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#14203d;background:#f4f7fc;--navy:#101b3d;--blue:#3568e8;--mint:#62e0c1}
+*{box-sizing:border-box}body{margin:0;padding:16px;max-width:760px;margin-inline:auto}
+header{position:relative;overflow:hidden;padding:22px;border-radius:26px;background:linear-gradient(135deg,#101b3d 0%,#1d3672 65%,#2855a7);color:white;margin-bottom:16px;box-shadow:0 14px 34px #142b6030}
+.brand{display:flex;align-items:center;gap:13px}.brand img{width:54px;height:54px;border-radius:17px;box-shadow:0 5px 16px #07122c70}
+h1{font-size:25px;letter-spacing:-.7px;margin:0 0 4px}header p{margin:0;color:#dce7ff;font-size:13px}
+header:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-85px;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff06;pointer-events:none}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#e8edf7;border-radius:16px;margin-bottom:16px}
+.tab{background:transparent;color:#60708f;padding:12px;border-radius:12px;transition:background .22s ease,color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
+.tab.active{background:white;color:#1b3d91;box-shadow:0 3px 12px #172b5015}.tab:active,button:active{transform:scale(.965)}
+.panel{background:white;border:1px solid #e7edf6;border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 5px 18px #192a4b08;animation:rise .28s ease both}
+@keyframes rise{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.card{background:white;border:1px solid #e7edf6;border-radius:18px;padding:15px;box-shadow:0 5px 18px #192a4b08}
+.card small{display:block;color:#71809b;margin-bottom:7px;font-size:11px;font-weight:700}.value{font-size:23px;font-weight:800;letter-spacing:-.6px;color:#152b61}
+h2{font-size:16px;margin:0 0 13px}form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+label{font-size:12px;font-weight:700;color:#53617b}
+input,select{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #dce4f0;border-radius:12px;font:inherit;background:#fbfcff;color:#172033;outline:none;transition:border .2s,box-shadow .2s}
+input:focus,select:focus{border-color:#6484d8;box-shadow:0 0 0 3px #4169c81f}
+button{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:750;cursor:pointer;transition:transform .18s cubic-bezier(.2,.8,.2,1),box-shadow .2s,background .2s}
+.primary{background:linear-gradient(135deg,#3568e8,#244db8);color:white;grid-column:1/-1;box-shadow:0 6px 14px #2454c629}
+.primary:active{box-shadow:0 2px 6px #2454c640}.muted{background:#edf2fa;color:#243858}.delete{background:#fff0f0;color:#a52a2a;padding:8px 10px;font-size:11px}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #eef1f6}
+.entry:last-child{border-bottom:0}.entry strong{display:block;font-size:13px}.entry small{color:#718096;font-size:11px}
+.entry-right{text-align:right;white-space:nowrap}.empty{color:#718096;font-size:13px}
 .settings{display:flex;gap:10px;align-items:end}.settings label{flex:1}
-.note{font-size:12px;color:#7a879b;line-height:1.55}
-@media(max-width:480px){body{padding:13px}.value{font-size:22px}.entry{align-items:flex-start}.settings{align-items:stretch;flex-direction:column}form{gap:10px}}
-</style>
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#172554">
-<link rel="apple-touch-icon" href="icon-192.png">
-</head>
+.note{font-size:11px;color:#7a879b;line-height:1.55}.hidden{display:none!important}
+.section-tag{display:inline-flex;align-items:center;gap:6px;color:#55709f;background:#edf3ff;border-radius:99px;padding:6px 10px;font-size:11px;font-weight:750;margin-bottom:12px}
+@media(max-width:480px){body{padding:12px}.value{font-size:21px}.entry{align-items:flex-start}.settings{align-items:stretch;flex-direction:column}form{gap:9px}}
+</style></head>
 <body>
-<header>
-<h1>Mijn Werkuren</h1>
-<p>Hou je gewerkte uren en je loon bij.</p>
-</header>
-
+<header><div class="brand"><img src="icon-192.png" alt=""><div><h1>SportTrack</h1><p>Al je werkuren en verdiensten op één plek.</p></div></div></header>
+<nav class="tabs"><button class="tab active" id="schoolTab" type="button">🏫 Tijdens school</button><button class="tab" id="campTab" type="button">☀️ Vakantiekampen</button></nav>
+<main id="schoolView">
+<div class="section-tag">🏫 Gewone werkweken</div>
 <section class="cards">
-<div class="card"><small>Deze maand verdiend</small><div class="value" id="monthPay">€0,00</div></div>
-<div class="card"><small>Totaal verdiend</small><div class="value" id="totalPay">€0,00</div></div>
-<div class="card"><small>Deze maand gewerkt</small><div class="value" id="monthHours">0 u</div></div>
-<div class="card"><small>Totaal gewerkt</small><div class="value" id="totalHours">0 u</div></div>
+<div class="card"><small>Deze maand verdiend</small><div class="value" id="schoolMonthPay">€0,00</div></div>
+<div class="card"><small>Totaal verdiend</small><div class="value" id="schoolTotalPay">€0,00</div></div>
+<div class="card"><small>Deze maand gewerkt</small><div class="value" id="schoolMonthHours">0 u</div></div>
+<div class="card"><small>Totaal gewerkt</small><div class="value" id="schoolTotalHours">0 u</div></div></section>
+<section class="panel"><h2>Lesuren toevoegen</h2><form id="schoolForm">
+<label>Datum<input id="schoolDate" type="date" required></label><label>Uren<input id="schoolHours" type="number" min="0" max="24" step="1" value="0" required></label>
+<label>Minuten<input id="schoolMinutes" type="number" min="0" max="59" step="1" value="0" required></label>
+<button class="primary" type="submit">＋ Lesuren toevoegen</button></form></section>
+<section class="panel"><h2>Uurloon gewone lessen</h2><div class="settings"><label>Bedrag per uur (€)<input id="rate" type="number" min="0" step=".01"></label><button class="muted" id="saveRate" type="button">Opslaan</button></div></section>
+<section class="panel"><h2>Geschiedenis tijdens school</h2><div id="schoolEntries"><p class="empty">Nog geen lesuren toegevoegd.</p></div></section>
+</main>
+<main id="campView" class="hidden">
+<div class="section-tag">☀️ Werk tijdens schoolvakanties</div>
+<section class="cards">
+<div class="card"><small>Totaal verdiend met kampen</small><div class="value" id="campTotalPay">€0,00</div></div>
+<div class="card"><small>Totaal uren kampen</small><div class="value" id="campTotalHours">0 u</div></div>
 </section>
-
-<section class="panel">
-<h2>Werk toevoegen</h2>
-<form id="workForm">
-<label>Datum<input id="date" type="date" required></label>
-<label>Uren<input id="hours" type="number" min="0" max="24" step="1" placeholder="bv. 2" value="0" required></label>
-<label>Minuten<input id="minutes" type="number" min="0" max="59" step="1" placeholder="bv. 30" value="0" required></label>
-<button class="primary" type="submit">+ Werkdag toevoegen</button>
-</form>
-<p class="note">Vul uren en minuten apart in, bijvoorbeeld 2 uur en 30 minuten.</p>
-</section>
-
-<section class="panel">
-<h2>Uurloon</h2>
-<div class="settings">
-<label>Euro per uur<input id="rate" type="number" min="0" step="0.01" value="12"></label>
-<button class="muted" id="saveRate" type="button">Opslaan</button>
-</div>
-<p class="note">Je huidige uurloon staat op €12. Pas dit aan als je loon verandert.</p>
-</section>
-
-<section class="panel">
-<h2>Werkgeschiedenis</h2>
-<div id="entries"><p class="empty">Nog geen werkdagen toegevoegd.</p></div>
-</section>
-
-<p class="note">Je gegevens worden lokaal in deze browser op dit toestel bewaard. Wis je browsergegevens niet als je je overzicht wilt behouden. Dit is een schatting op basis van je ingevoerde uren en uurloon.</p>
-
+<section class="panel"><h2>Vakantiekamp toevoegen</h2><form id="campForm">
+<label>Naam kamp<input id="campName" type="text" maxlength="60" placeholder="bv. Paaskamp"></label><label>Datum<input id="campDate" type="date" required></label>
+<label>Uren<input id="campHours" type="number" min="0" max="24" step="1" value="0" required></label><label>Minuten<input id="campMinutes" type="number" min="0" max="59" step="1" value="0" required></label>
+<button class="primary" type="submit">＋ Kampuren toevoegen</button></form></section>
+<section class="panel"><h2>Uurloon vakantiekampen</h2><div class="settings"><label>Bedrag per uur (€)<input id="campRate" type="number" min="0" step=".01"></label><button class="muted" id="saveCampRate" type="button">Opslaan</button></div></section>
+<section class="panel"><h2>Geschiedenis vakantiekampen</h2><div id="campEntries"><p class="empty">Nog geen kampen toegevoegd.</p></div></section>
+</main>
+<p class="note">Je gegevens blijven op dit toestel bewaard. De bestaande gegevens uit je vorige SportTrack-versie worden behouden.</p>
 <script>
-const KEY='mijnWerkuren_v1';
-let data={entries:[],rate:12};
-try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.entries)){data=saved;}}catch(e){}
-const $=id=>document.getElementById(id);
-const money=n=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR'}).format(n);
-const fmtHours=n=>{const mins=Math.round(n*60),h=Math.floor(mins/60),m=mins%60;if(h===0)return `${m} min`;if(m===0)return `${h}u`;return `${h}u ${m} min`;};
-function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
-function render(){
- const now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
- const total=data.entries.reduce((s,e)=>s+e.hours,0);
- const month=data.entries.filter(e=>e.date.startsWith(ym)).reduce((s,e)=>s+e.hours,0);
- $('monthPay').textContent=money(month*data.rate);
- $('totalPay').textContent=money(total*data.rate);
- $('monthHours').textContent=fmtHours(month);
- $('totalHours').textContent=fmtHours(total);
- $('rate').value=data.rate;
- const sorted=[...data.entries].sort((a,b)=>b.date.localeCompare(a.date));
- $('entries').innerHTML='';
- if(!sorted.length){$('entries').innerHTML='<p class="empty">Nog geen werkdagen toegevoegd.</p>';return;}
- sorted.forEach(e=>{
-  const row=document.createElement('div');row.className='entry';
-  const left=document.createElement('div');
-  const date=document.createElement('strong');date.textContent=new Date(e.date+'T12:00:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short',year:'numeric'});
-  const detail=document.createElement('small');detail.textContent=fmtHours(e.hours)+' gewerkt';
-  left.append(date,detail);
-  const right=document.createElement('div');right.className='entry-right';
-  const amount=document.createElement('strong');amount.textContent=money(e.hours*data.rate);
-  const del=document.createElement('button');del.className='delete';del.type='button';del.textContent='Verwijderen';del.addEventListener('click',()=>{if(confirm('Deze werkdag verwijderen?')){data.entries=data.entries.filter(x=>x.id!==e.id);save();}});
-  right.append(amount,document.createElement('br'),del);row.append(left,right);$('entries').append(row);
- });
-}
-$('date').value=new Date().toISOString().slice(0,10);
-$('workForm').addEventListener('submit',ev=>{
- ev.preventDefault();const date=$('date').value,h=Number($('hours').value),m=Number($('minutes').value),totalMinutes=h*60+m,hours=totalMinutes/60;
- if(!date||!Number.isInteger(h)||!Number.isInteger(m)||h<0||h>24||m<0||m>59||totalMinutes<=0||totalMinutes>1440)return;
- data.entries.push({id:Date.now().toString()+Math.random().toString(16).slice(2),date,hours});
- $('hours').value='0';$('minutes').value='0';save();
-});
-$('saveRate').addEventListener('click',()=>{const r=Number($('rate').value);if(Number.isFinite(r)&&r>=0){data.rate=r;save();}});
-render();
-</script>
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-}
-</script>
-</body>
-</html>
+const KEY='mijnWerkuren_v1';let data={entries:[],rate:12,campRate:12};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.entries)){data={...data,...s};data.entries=data.entries.map(e=>({...e,type:e.type||'les'}));if(!Number.isFinite(Number(data.campRate)))data.campRate=Number(data.rate)||12;}}catch(e){}
+const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR'}).format(n);
+const fmt=n=>{let m=Math.round(n*60),h=Math.floor(m/60),r=m%60;return h===0?`${r} min`:r===0?`${h}u`:`${h}u ${r} min`};
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function drawEntries(items,target){const el=$(target);el.innerHTML='';if(!items.length){el.innerHTML='<p class="empty">Nog geen uren toegevoegd.</p>';return}
+items.sort((a,b)=>b.date.localeCompare(a.date)).forEach(e=>{const row=document.createElement('div');row.className='entry';const left=document.createElement('div'),date=document.createElement('strong'),detail=document.createElement('small');date.textContent=new Date(e.date+'T12:00:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short',year:'numeric'});detail.textContent=(e.type==='kamp'?(e.campName||'Vakantiekamp'):'Gewone gymnastiekles')+' · '+fmt(e.hours);left.append(date,detail);const right=document.createElement('div');right.className='entry-right';const amount=document.createElement('strong');amount.textContent=money(e.hours*(e.type==='kamp'?Number(data.campRate):Number(data.rate)));const del=document.createElement('button');del.className='delete';del.textContent='Verwijderen';del.onclick=()=>{if(confirm('Deze registratie verwijderen?')){data.entries=data.entries.filter(x=>x.id!==e.id);save()}};right.append(amount,document.createElement('br'),del);row.append(left,right);el.append(row)})}
+function render(){const lessons=data.entries.filter(e=>e.type!=='kamp'),camps=data.entries.filter(e=>e.type==='kamp'),now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),sum=a=>a.reduce((s,e)=>s+e.hours,0),pay=(a,r)=>sum(a)*Number(r);
+$('schoolMonthPay').textContent=money(pay(lessons.filter(e=>e.date.startsWith(ym)),data.rate));$('schoolTotalPay').textContent=money(pay(lessons,data.rate));$('schoolMonthHours').textContent=fmt(sum(lessons.filter(e=>e.date.startsWith(ym))));$('schoolTotalHours').textContent=fmt(sum(lessons));
+$('campTotalPay').textContent=money(pay(camps,data.campRate));$('campTotalHours').textContent=fmt(sum(camps));
+$('rate').value=data.rate;$('campRate').value=data.campRate;drawEntries(lessons,'schoolEntries');drawEntries(camps,'campEntries')}
+function add(form,type,prefix){$(form).addEventListener('submit',ev=>{ev.preventDefault();const date=$(prefix+'Date').value,h=Number($(prefix+'Hours').value),m=Number($(prefix+'Minutes').value),mins=h*60+m;if(!date||!Number.isInteger(h)||!Number.isInteger(m)||h<0||h>24||m<0||m>59||mins<=0||mins>1440)return;data.entries.push({id:Date.now().toString()+Math.random().toString(16).slice(2),date,hours:mins/60,type,campName:type==='kamp'?$('campName').value.trim():''});$(prefix+'Hours').value='0';$(prefix+'Minutes').value='0';if(type==='kamp')$('campName').value='';save()})}
+add('schoolForm','les','school');add('campForm','kamp','camp');
+$('schoolDate').value=$('campDate').value=new Date().toISOString().slice(0,10);
+$('saveRate').onclick=()=>{const v=Number($('rate').value);if(v>=0&&Number.isFinite(v)){data.rate=v;save()}};
+$('saveCampRate').onclick=()=>{const v=Number($('campRate').value);if(v>=0&&Number.isFinite(v)){data.campRate=v;save()}};
+function show(which){const school=which==='school';$('schoolView').classList.toggle('hidden',!school);$('campView').classList.toggle('hidden',school);$('schoolTab').classList.toggle('active',school);$('campTab').classList.toggle('active',!school)}
+$('schoolTab').onclick=()=>show('school');$('campTab').onclick=()=>show('camp');render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
