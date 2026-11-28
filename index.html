@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Mijn Werkuren</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#172033;background:#f5f7fb}
+*{box-sizing:border-box}body{margin:0;padding:18px;max-width:760px;margin-inline:auto}
+header{padding:26px 24px;border-radius:24px;background:linear-gradient(135deg,#172554,#263f83);color:#fff;margin-bottom:18px;box-shadow:0 12px 30px #17255420}
+h1{margin:0 0 7px;font-size:28px;letter-spacing:-.7px}header p{margin:0;color:#dbeafe;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.card,.panel{background:#fff;border:1px solid #e8edf5;border-radius:19px;padding:17px;box-shadow:0 5px 18px #192a4b09}
+.card small{display:block;color:#718096;margin-bottom:8px;font-size:12px;font-weight:650}.value{font-size:25px;font-weight:780;letter-spacing:-.5px;color:#172554}
+.panel{margin-bottom:15px}h2{font-size:17px;margin:0 0 14px}form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:12px;font-weight:700;color:#526078}
+input{display:block;width:100%;margin-top:7px;padding:13px;border:1px solid #dce3ee;border-radius:12px;font:inherit;background:#fbfcfe;color:#172033;outline:none}
+input:focus{border-color:#6484d8;box-shadow:0 0 0 3px #4169c81f}
+button{border:0;border-radius:12px;padding:13px 15px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:#2454c6;color:white;grid-column:1/-1;box-shadow:0 5px 12px #2454c629}
+.muted{background:#edf1f8;color:#24324a}.delete{background:#fff0f0;color:#a52a2a;padding:8px 10px;font-size:12px}
+.entry{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #eef1f6}
+.entry:last-child{border-bottom:0}.entry strong{display:block;font-size:14px}.entry small{color:#718096;font-size:12px}
+.entry-right{text-align:right;white-space:nowrap}.empty{color:#718096;font-size:14px}
+.settings{display:flex;gap:10px;align-items:end}.settings label{flex:1}
+.note{font-size:12px;color:#7a879b;line-height:1.55}
+@media(max-width:480px){body{padding:13px}.value{font-size:22px}.entry{align-items:flex-start}.settings{align-items:stretch;flex-direction:column}form{gap:10px}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#172554">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<header>
+<h1>Mijn Werkuren</h1>
+<p>Hou je gewerkte uren en je loon bij.</p>
+</header>
+
+<section class="cards">
+<div class="card"><small>Deze maand verdiend</small><div class="value" id="monthPay">€0,00</div></div>
+<div class="card"><small>Totaal verdiend</small><div class="value" id="totalPay">€0,00</div></div>
+<div class="card"><small>Deze maand gewerkt</small><div class="value" id="monthHours">0 u</div></div>
+<div class="card"><small>Totaal gewerkt</small><div class="value" id="totalHours">0 u</div></div>
+</section>
+
+<section class="panel">
+<h2>Werk toevoegen</h2>
+<form id="workForm">
+<label>Datum<input id="date" type="date" required></label>
+<label>Uren<input id="hours" type="number" min="0" max="24" step="1" placeholder="bv. 2" value="0" required></label>
+<label>Minuten<input id="minutes" type="number" min="0" max="59" step="1" placeholder="bv. 30" value="0" required></label>
+<button class="primary" type="submit">+ Werkdag toevoegen</button>
+</form>
+<p class="note">Vul uren en minuten apart in, bijvoorbeeld 2 uur en 30 minuten.</p>
+</section>
+
+<section class="panel">
+<h2>Uurloon</h2>
+<div class="settings">
+<label>Euro per uur<input id="rate" type="number" min="0" step="0.01" value="12"></label>
+<button class="muted" id="saveRate" type="button">Opslaan</button>
+</div>
+<p class="note">Je huidige uurloon staat op €12. Pas dit aan als je loon verandert.</p>
+</section>
+
+<section class="panel">
+<h2>Werkgeschiedenis</h2>
+<div id="entries"><p class="empty">Nog geen werkdagen toegevoegd.</p></div>
+</section>
+
+<p class="note">Je gegevens worden lokaal in deze browser op dit toestel bewaard. Wis je browsergegevens niet als je je overzicht wilt behouden. Dit is een schatting op basis van je ingevoerde uren en uurloon.</p>
+
+<script>
+const KEY='mijnWerkuren_v1';
+let data={entries:[],rate:12};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.entries)){data=saved;}}catch(e){}
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR'}).format(n);
+const fmtHours=n=>{const mins=Math.round(n*60),h=Math.floor(mins/60),m=mins%60;if(h===0)return `${m} min`;if(m===0)return `${h}u`;return `${h}u ${m} min`;};
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render();}
+function render(){
+ const now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+ const total=data.entries.reduce((s,e)=>s+e.hours,0);
+ const month=data.entries.filter(e=>e.date.startsWith(ym)).reduce((s,e)=>s+e.hours,0);
+ $('monthPay').textContent=money(month*data.rate);
+ $('totalPay').textContent=money(total*data.rate);
+ $('monthHours').textContent=fmtHours(month);
+ $('totalHours').textContent=fmtHours(total);
+ $('rate').value=data.rate;
+ const sorted=[...data.entries].sort((a,b)=>b.date.localeCompare(a.date));
+ $('entries').innerHTML='';
+ if(!sorted.length){$('entries').innerHTML='<p class="empty">Nog geen werkdagen toegevoegd.</p>';return;}
+ sorted.forEach(e=>{
+  const row=document.createElement('div');row.className='entry';
+  const left=document.createElement('div');
+  const date=document.createElement('strong');date.textContent=new Date(e.date+'T12:00:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short',year:'numeric'});
+  const detail=document.createElement('small');detail.textContent=fmtHours(e.hours)+' gewerkt';
+  left.append(date,detail);
+  const right=document.createElement('div');right.className='entry-right';
+  const amount=document.createElement('strong');amount.textContent=money(e.hours*data.rate);
+  const del=document.createElement('button');del.className='delete';del.type='button';del.textContent='Verwijderen';del.addEventListener('click',()=>{if(confirm('Deze werkdag verwijderen?')){data.entries=data.entries.filter(x=>x.id!==e.id);save();}});
+  right.append(amount,document.createElement('br'),del);row.append(left,right);$('entries').append(row);
+ });
+}
+$('date').value=new Date().toISOString().slice(0,10);
+$('workForm').addEventListener('submit',ev=>{
+ ev.preventDefault();const date=$('date').value,h=Number($('hours').value),m=Number($('minutes').value),totalMinutes=h*60+m,hours=totalMinutes/60;
+ if(!date||!Number.isInteger(h)||!Number.isInteger(m)||h<0||h>24||m<0||m>59||totalMinutes<=0||totalMinutes>1440)return;
+ data.entries.push({id:Date.now().toString()+Math.random().toString(16).slice(2),date,hours});
+ $('hours').value='0';$('minutes').value='0';save();
+});
+$('saveRate').addEventListener('click',()=>{const r=Number($('rate').value);if(Number.isFinite(r)&&r>=0){data.rate=r;save();}});
+render();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
