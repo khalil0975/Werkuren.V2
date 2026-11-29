@@ -1,9 +1,12 @@
-SPORTTRACK – UPDATE ROND LOGO
+SPORTTRACK – UPDATE MET JOUW ORIGINELE LOGO
 
-Upload alle 5 bestanden uit deze map naar de hoofdmap van je GitHub-repository en vervang de bestaande bestanden met dezelfde naam. Druk daarna op Commit changes.
+Deze update gebruikt exact de afbeelding die je zelf hebt geüpload (de zwarte afbeelding met blauwe neoncirkel en witte S). De afbeelding is alleen verkleind naar 192x192 en 512x512 pixels voor de app-iconen; het ontwerp is niet nagemaakt of vervangen.
 
-Bestanden: index.html, manifest.webmanifest, sw.js, icon-192.png en icon-512.png.
+Upload/vervang in de hoofdmap van je GitHub-repository deze bestanden:
+- index.html
+- manifest.webmanifest
+- sw.js
+- icon-192.png
+- icon-512.png
 
-De nieuwe iconen hebben een volledig donkere, niet-transparante achtergrond en een groter rond S-logo. De startanimatie laat de S volledig zichtbaar; alleen het embleem schaalt rustig in.
-
-Je werkuren blijven in de browser opgeslagen onder dezelfde localStorage-sleutel. Wis de websitegegevens niet. Na de update: sluit SportTrack volledig en open opnieuw. Als het startschermicoon niet verandert, verwijder alleen de oude snelkoppeling/app en installeer opnieuw via Chrome.
+Commit changes. Je bestaande werkuren blijven in localStorage staan; wis de websitegegevens niet. Sluit SportTrack na publicatie volledig en open opnieuw. Als Android het oude snelkoppelingsicoon blijft tonen, verwijder alleen de snelkoppeling en voeg de app opnieuw toe via Chrome.
