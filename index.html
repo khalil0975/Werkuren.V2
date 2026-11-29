@@ -45,8 +45,20 @@ button{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:75
 .camp-meta{font-size:11px;color:#71809b;margin-top:5px}
 .camp-details{margin-top:8px;border-top:1px solid #edf1f7}
 @media(max-width:480px){body{padding:12px}.value{font-size:21px}.entry{align-items:flex-start}.settings{align-items:stretch;flex-direction:column}form{gap:9px}.camp-total{font-size:16px}}
+
+/* SportTrack launch animation */
+#launchSplash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#070b16;opacity:1;visibility:visible}
+#launchSplash img{width:min(42vw,190px);height:min(42vw,190px);object-fit:contain;animation:splashLogo .82s cubic-bezier(.2,.8,.2,1) both}
+#launchSplash:before{content:"";position:absolute;width:min(58vw,270px);aspect-ratio:1;border:2px solid #5874a8;border-radius:50%;opacity:0;animation:ringReveal .78s ease-out both}
+#launchSplash:after{content:"";position:absolute;width:min(64vw,300px);aspect-ratio:1;border:1px solid #294875;border-radius:50%;opacity:0;animation:ringOuter .9s ease-out both}
+#launchSplash.leaving{animation:splashFade .22s ease forwards;pointer-events:none}
+@keyframes splashLogo{0%{opacity:0;transform:translateX(-34px) scale(.82)}65%{opacity:1;transform:translateX(5px) scale(1.035)}100%{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes ringReveal{0%{opacity:0;transform:scale(.78)}45%{opacity:.9;transform:scale(1.04)}100%{opacity:.55;transform:scale(1)}}
+@keyframes ringOuter{0%{opacity:0;transform:scale(.86)}60%{opacity:.3}100%{opacity:.12;transform:scale(1)}}
+@keyframes splashFade{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#launchSplash img,#launchSplash:before,#launchSplash:after{animation:none;opacity:1}#launchSplash.leaving{animation:none;display:none}}
 </style></head>
-<body>
+<body>\n<div id="launchSplash" aria-label="SportTrack wordt gestart"><img src="icon-512.png" alt=""></div>
 <header><div class="brand"><button class="logo-button" id="logoButton" type="button" aria-label="SportTrack logo animatie"><img src="icon-192.png" alt="SportTrack logo"></button><div><h1>SportTrack</h1><p>Al je werkuren en verdiensten op één plek.</p></div></div></header>
 <nav class="tabs"><button class="tab active" id="schoolTab" type="button">🏫 Tijdens school</button><button class="tab" id="campTab" type="button">☀️ Vakantiekampen</button></nav>
 <main id="schoolView">
