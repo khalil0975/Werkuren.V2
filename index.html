@@ -17,7 +17,10 @@ header{position:relative;overflow:hidden;padding:22px;border-radius:26px;backgro
 @keyframes logoPop{0%{transform:scale(1) rotate(0)}35%{transform:scale(1.2) rotate(12deg);box-shadow:0 0 0 9px #62e0c155,0 8px 25px #07122c80}70%{transform:scale(.94) rotate(-7deg)}100%{transform:scale(1) rotate(0)}}
 h1{font-size:25px;letter-spacing:-.7px;margin:0 0 4px}header p{margin:0;color:#dce7ff;font-size:13px}
 header:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-85px;box-shadow:0 0 0 22px #ffffff08,0 0 0 44px #ffffff06;pointer-events:none}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:5px;background:#e8edf7;border-radius:16px;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;background:#e8edf7;border-radius:16px;margin-bottom:16px}
+.tab{min-width:0;padding:10px 5px;font-size:12px;line-height:1.2;white-space:normal;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center}
+.tab .tab-label{min-width:0}
+.expense-total{color:#a52a2a}
 .tab{background:transparent;color:#60708f;padding:12px;border-radius:12px;transition:background .22s ease,color .22s ease,transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease}
 .tab.active{background:white;color:#1b3d91;box-shadow:0 3px 12px #172b5015}.tab:active,button:active{transform:scale(.965)}
 .panel{background:white;border:1px solid #e7edf6;border-radius:20px;padding:17px;margin-bottom:14px;box-shadow:0 5px 18px #192a4b08;animation:rise .28s ease both}
@@ -66,7 +69,7 @@ button{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:75
 <div id="launchSplash" aria-label="SportTrack wordt gestart"><img src="icon-512.png" alt=""></div>
 <header><div class="brand"><button class="logo-button" id="logoButton" type="button" aria-label="SportTrack logo animatie"><img src="icon-192.png" alt="SportTrack logo"></button><div><h1>SportTrack</h1><p>Al je werkuren en verdiensten op één plek.</p></div></div></header>
 <button id="installApp" class="muted" type="button" hidden style="width:100%;margin-bottom:12px">⬇️ App installeren</button>
-<nav class="tabs"><button class="tab active" id="schoolTab" type="button">🏫 Tijdens school</button><button class="tab" id="campTab" type="button">☀️ Vakantiekampen</button><button class="tab" id="moneyTab" type="button">💰 Mijn geld</button></nav>
+<nav class="tabs"><button class="tab active" id="schoolTab" type="button"><span aria-hidden="true">🏫</span><span class="tab-label">School</span></button><button class="tab" id="campTab" type="button"><span aria-hidden="true">☀️</span><span class="tab-label">Kampen</span></button><button class="tab" id="moneyTab" type="button"><span aria-hidden="true">💰</span><span class="tab-label">Mijn geld</span></button></nav>
 <main id="schoolView">
 <div class="section-tag">🏫 Gewone werkweken</div>
 <section class="cards">
@@ -99,6 +102,7 @@ button{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:75
  <div class="section-tag">💰 Waar gaat mijn geld naartoe?</div>
  <section class="cards">
   <div class="card"><small>Totaal verdiend</small><div class="value" id="moneyEarned">€0,00</div></div>
+  <div class="card"><small>Uitgegeven</small><div class="value expense-total" id="moneySpent">€0,00</div></div>
   <div class="card"><small>Opzijgezet</small><div class="value" id="moneySaved">€0,00</div></div>
   <div class="card"><small>Nog beschikbaar</small><div class="value" id="moneyAvailable">€0,00</div></div>
   <div class="card"><small>Aantal spaardoelen</small><div class="value" id="goalCount">4</div></div>
@@ -108,6 +112,13 @@ button{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:75
   <label>Bedrag (€)<input id="savingAmount" type="number" min="0.01" step="0.01" placeholder=" bijvoorbeeld 25" required></label>
   <button class="primary" type="submit">＋ Bedrag opzijzetten</button>
  </form><p class="note">Je kiest zelf hoeveel van je verdiende geld je aan elk doel toewijst.</p></section>
+ <section class="panel"><h2>Uitgave toevoegen</h2><form id="expenseForm">
+  <label>Waarvoor?<input id="expenseName" type="text" maxlength="60" placeholder="Bijvoorbeeld eten, kleding..." required></label>
+  <label>Bedrag (€)<input id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Bijvoorbeeld 35" required></label>
+  <label>Datum<input id="expenseDate" type="date" required></label>
+  <button class="primary" type="submit">− Uitgave registreren</button>
+ </form><p class="note">Noteer hier geld dat je al hebt uitgegeven. Je beschikbare bedrag wordt automatisch aangepast.</p></section>
+ <section class="panel"><h2>Mijn uitgaven</h2><div id="expenseHistory"><p class="empty">Nog geen uitgaven geregistreerd.</p></div></section>
  <section class="panel"><h2>Mijn spaardoelen</h2><div id="savingGoals"></div></section>
  <section class="panel"><h2>Eigen spaardoel toevoegen</h2><form id="goalForm">
   <label>Naam van je spaardoel<input id="goalName" type="text" maxlength="45" placeholder="Bijvoorbeeld nieuwe computer" required></label>
@@ -118,8 +129,8 @@ button{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:75
 </main>
 <p class="note">Je gegevens blijven op dit toestel bewaard. De bestaande gegevens uit je vorige SportTrack-versie worden behouden.</p>
 <script>
-const KEY='mijnWerkuren_v1';let data={entries:[],rate:12,campRate:12,savingGoals:[{id:'hogeschool',name:'🎓 Hogeschool',target:0},{id:'rijbewijs',name:'🚗 Rijbewijs',target:0},{id:'step',name:'🛴 Elektrische step',target:0},{id:'andere',name:'✏️ Andere',target:0}],savingContributions:[]};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.entries)){data={...data,...s};data.entries=data.entries.map(e=>({...e,type:e.type||'les'}));if(!Array.isArray(data.savingGoals))data.savingGoals=[{id:'hogeschool',name:'🎓 Hogeschool',target:0},{id:'rijbewijs',name:'🚗 Rijbewijs',target:0},{id:'step',name:'🛴 Elektrische step',target:0},{id:'andere',name:'✏️ Andere',target:0}];if(!Array.isArray(data.savingContributions))data.savingContributions=[];if(!Number.isFinite(Number(data.campRate)))data.campRate=Number(data.rate)||12;}}catch(e){}
+const KEY='mijnWerkuren_v1';let data={entries:[],rate:12,campRate:12,savingGoals:[{id:'hogeschool',name:'🎓 Hogeschool',target:0},{id:'rijbewijs',name:'🚗 Rijbewijs',target:0},{id:'step',name:'🛴 Elektrische step',target:0},{id:'andere',name:'✏️ Andere',target:0}],savingContributions:[],expenses:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&Array.isArray(s.entries)){data={...data,...s};data.entries=data.entries.map(e=>({...e,type:e.type||'les'}));if(!Array.isArray(data.savingGoals))data.savingGoals=[{id:'hogeschool',name:'🎓 Hogeschool',target:0},{id:'rijbewijs',name:'🚗 Rijbewijs',target:0},{id:'step',name:'🛴 Elektrische step',target:0},{id:'andere',name:'✏️ Andere',target:0}];if(!Array.isArray(data.savingContributions))data.savingContributions=[];if(!Array.isArray(data.expenses))data.expenses=[];if(!Number.isFinite(Number(data.campRate)))data.campRate=Number(data.rate)||12;}}catch(e){}
 const $=id=>document.getElementById(id),money=n=>new Intl.NumberFormat('nl-BE',{style:'currency',currency:'EUR'}).format(n);
 const fmt=n=>{let m=Math.round(n*60),h=Math.floor(m/60),r=m%60;return h===0?`${r} min`:r===0?`${h}u`:`${h}u ${r} min`};
 function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
@@ -171,8 +182,11 @@ function renderMoney(){
  const hist=$('savingHistory');hist.innerHTML='';const recent=[...data.savingContributions].reverse().slice(0,12);if(!recent.length){hist.innerHTML='<p class="empty">Nog niets opzijgezet.</p>';return}
  recent.forEach(c=>{const g=data.savingGoals.find(x=>x.id===c.goalId);const row=document.createElement('div');row.className='entry';const l=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=g?g.name:'Verwijderd spaardoel';small.textContent=new Date(c.date).toLocaleDateString('nl-BE');l.append(strong,small);const r=document.createElement('div');r.className='entry-right';const val=document.createElement('strong');val.textContent=money(c.amount);r.append(val);row.append(l,r);hist.append(row)})
 }
-$('savingForm').addEventListener('submit',ev=>{ev.preventDefault();const goalId=$('savingGoal').value,amount=Number($('savingAmount').value);if(!goalId||!Number.isFinite(amount)||amount<=0)return;const available=earnedTotal()-data.savingContributions.reduce((sum,c)=>sum+Number(c.amount||0),0);if(amount>available){alert('Dit bedrag is hoger dan je nog beschikbare verdiende geld ('+money(Math.max(0,available))+').');return}data.savingContributions.push({id:Date.now().toString(),goalId,amount,date:new Date().toISOString()});$('savingAmount').value='';save()});
+$('savingForm').addEventListener('submit',ev=>{ev.preventDefault();const goalId=$('savingGoal').value,amount=Number($('savingAmount').value);if(!goalId||!Number.isFinite(amount)||amount<=0)return;const available=earnedTotal()-data.savingContributions.reduce((sum,c)=>sum+Number(c.amount||0),0)-data.expenses.reduce((sum,e)=>sum+Number(e.amount||0),0);if(amount>available){alert('Dit bedrag is hoger dan je nog beschikbare verdiende geld ('+money(Math.max(0,available))+').');return}data.savingContributions.push({id:Date.now().toString(),goalId,amount,date:new Date().toISOString()});$('savingAmount').value='';save()});
 $('goalForm').addEventListener('submit',ev=>{ev.preventDefault();const name=$('goalName').value.trim(),target=Number($('goalTarget').value);if(!name||!Number.isFinite(target)||target<0)return;data.savingGoals.push({id:'custom-'+Date.now(),name,target});$('goalName').value='';$('goalTarget').value='';save()});
+$('expenseDate').value=new Date().toISOString().slice(0,10);
+$('expenseForm').addEventListener('submit',ev=>{ev.preventDefault();const name=$('expenseName').value.trim(),amount=Number($('expenseAmount').value),date=$('expenseDate').value;if(!name||!date||!Number.isFinite(amount)||amount<=0)return;data.expenses.push({id:Date.now().toString()+Math.random().toString(16).slice(2),name,amount,date});$('expenseName').value='';$('expenseAmount').value='';save()});
+function renderExpenses(){const root=$('expenseHistory');if(!root)return;root.innerHTML='';const list=[...data.expenses].sort((a,b)=>b.date.localeCompare(a.date));if(!list.length){root.innerHTML='<p class="empty">Nog geen uitgaven geregistreerd.</p>';return}list.forEach(e=>{const row=document.createElement('div');row.className='entry';const left=document.createElement('div'),name=document.createElement('strong'),date=document.createElement('small');name.textContent=e.name;date.textContent=new Date(e.date+'T12:00:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short',year:'numeric'});left.append(name,date);const right=document.createElement('div');right.className='entry-right';const amount=document.createElement('strong');amount.className='expense-total';amount.textContent='− '+money(e.amount);const del=document.createElement('button');del.className='delete';del.textContent='Verwijderen';del.onclick=()=>{if(confirm('Deze uitgave verwijderen?')){data.expenses=data.expenses.filter(x=>x.id!==e.id);save()}};right.append(amount,document.createElement('br'),del);row.append(left,right);root.append(row)})}
 $('logoButton').addEventListener('click',()=>{const b=$('logoButton');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),700)});
 
 let installPromptEvent=null;
