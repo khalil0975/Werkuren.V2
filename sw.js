@@ -1,10 +1,12 @@
-const CACHE = "sporttrack-v11";
+const CACHE = "sporttrack-v12";
 const FILES = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./icon-192-transparent.png",
-  "./icon-512-transparent.png"
+  "./icon-512-transparent.png",
+  "./icon-192-maskable.png",
+  "./icon-512-maskable.png"
 ];
 
 self.addEventListener("install", event => {
