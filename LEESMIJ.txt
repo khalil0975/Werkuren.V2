@@ -1,0 +1,18 @@
+SPORTTRACK - VOLLEDIGE UPDATE
+
+1. Open je GitHub-repository Werkuren.V2.
+2. Verwijder de oude bestanden in de hoofdmap (of kies bij uploaden om ze te vervangen).
+3. Upload ALLE 5 bestanden uit deze map rechtstreeks in de hoofdmap:
+   - index.html
+   - manifest.webmanifest
+   - sw.js
+   - icon-192-transparent.png
+   - icon-512-transparent.png
+4. Controleer dat de bestandsnamen exact hetzelfde zijn.
+5. Druk op Commit changes.
+6. Wacht 1-3 minuten.
+7. Open https://khalil0975.github.io/Werkuren.V2/ in Chrome.
+8. Tik op ⋮ en kies App installeren of Toevoegen aan startscherm.
+
+Je bestaande werkuren en verdiensten blijven normaal op je toestel bewaard,
+omdat deze update de bestaande localStorage-opslag niet wijzigt.
