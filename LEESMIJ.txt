@@ -1,12 +1,21 @@
-SPORTTRACK – UPDATE MET JOUW ORIGINELE LOGO
+SPORTTRACK – UPDATE MET DE CATEGORIE MIJN GELD
 
-Deze update gebruikt exact de afbeelding die je zelf hebt geüpload (de zwarte afbeelding met blauwe neoncirkel en witte S). De afbeelding is alleen verkleind naar 192x192 en 512x512 pixels voor de app-iconen; het ontwerp is niet nagemaakt of vervangen.
-
-Upload/vervang in de hoofdmap van je GitHub-repository deze bestanden:
+Upload/vervang in de hoofdmap van je bestaande GitHub-repository:
 - index.html
-- manifest.webmanifest
 - sw.js
+- manifest.webmanifest
 - icon-192.png
 - icon-512.png
 
-Commit changes. Je bestaande werkuren blijven in localStorage staan; wis de websitegegevens niet. Sluit SportTrack na publicatie volledig en open opnieuw. Als Android het oude snelkoppelingsicoon blijft tonen, verwijder alleen de snelkoppeling en voeg de app opnieuw toe via Chrome.
+De originele SportTrack S-logo's en het bestaande ontwerp blijven behouden.
+De bestaande werkuren en kampregistraties blijven in dezelfde lokale opslag staan.
+Wis je browsergegevens niet.
+
+Nieuwe tab 'Mijn geld':
+- Hogeschool
+- Rijbewijs
+- Elektrische step
+- Andere
+Je kunt doelbedragen instellen, geld opzijzetten, je voortgang bekijken en eigen doelen toevoegen.
+
+Na upload: commit changes, wacht tot GitHub Pages klaar is en sluit/open de app opnieuw.
