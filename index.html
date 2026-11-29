@@ -125,5 +125,13 @@ function show(which){const school=which==='school';$('schoolView').classList.tog
 $('schoolTab').onclick=()=>show('school');$('campTab').onclick=()=>show('camp');
 $('logoButton').addEventListener('click',()=>{const b=$('logoButton');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),700)});
 render();
+const splash=$('launchSplash');
+if(splash){
+  const hideSplash=()=>{
+    splash.classList.add('leaving');
+    setTimeout(()=>splash.remove(),260);
+  };
+  window.setTimeout(hideSplash,950);
+}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
