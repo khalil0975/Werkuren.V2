@@ -1,10 +1,12 @@
 {
+  "id": "./",
   "name": "SportTrack",
   "short_name": "SportTrack",
   "description": "Je werkuren en verdiensten tijdens school en vakantiekampen.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f4f7fc",
   "theme_color": "#101b3d",
   "icons": [
@@ -19,4 +21,4 @@
       "type": "image/png"
     }
   ]
-}\n
+}

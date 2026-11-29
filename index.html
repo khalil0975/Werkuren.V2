@@ -61,7 +61,7 @@ button{border:0;border-radius:12px;padding:12px 14px;font:inherit;font-weight:75
 <body>
 <div id="launchSplash" aria-label="SportTrack wordt gestart"><img src="icon-512-transparent.png" alt=""></div>
 <header><div class="brand"><button class="logo-button" id="logoButton" type="button" aria-label="SportTrack logo animatie"><img src="icon-192-transparent.png" alt="SportTrack logo"></button><div><h1>SportTrack</h1><p>Al je werkuren en verdiensten op één plek.</p></div></div></header>
-<nav class="tabs"><button class="tab active" id="schoolTab" type="button">🏫 Tijdens school</button><button class="tab" id="campTab" type="button">☀️ Vakantiekampen</button></nav>
+<button id="installApp" class="muted" type="button" hidden style="width:100%;margin-bottom:12px">⬇️ App installeren</button>\n<nav class="tabs"><button class="tab active" id="schoolTab" type="button">🏫 Tijdens school</button><button class="tab" id="campTab" type="button">☀️ Vakantiekampen</button></nav>
 <main id="schoolView">
 <div class="section-tag">🏫 Gewone werkweken</div>
 <section class="cards">
@@ -125,6 +125,29 @@ $('saveCampRate').onclick=()=>{const v=Number($('campRate').value);if(v>=0&&Numb
 function show(which){const school=which==='school';$('schoolView').classList.toggle('hidden',!school);$('campView').classList.toggle('hidden',school);$('schoolTab').classList.toggle('active',school);$('campTab').classList.toggle('active',!school)}
 $('schoolTab').onclick=()=>show('school');$('campTab').onclick=()=>show('camp');
 $('logoButton').addEventListener('click',()=>{const b=$('logoButton');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(()=>b.classList.remove('pop'),700)});
+
+let installPromptEvent=null;
+const installButton=$('installApp');
+window.addEventListener('beforeinstallprompt',event=>{
+  event.preventDefault();
+  installPromptEvent=event;
+  installButton.hidden=false;
+});
+installButton.addEventListener('click',async()=>{
+  if(!installPromptEvent){
+    alert('Open het browsermenu (⋮) en kies “App installeren” of “Toevoegen aan startscherm”.');
+    return;
+  }
+  installPromptEvent.prompt();
+  await installPromptEvent.userChoice;
+  installPromptEvent=null;
+  installButton.hidden=true;
+});
+window.addEventListener('appinstalled',()=>{
+  installButton.hidden=true;
+  installPromptEvent=null;
+});
+
 render();
 const splash=$('launchSplash');
 if(splash){
