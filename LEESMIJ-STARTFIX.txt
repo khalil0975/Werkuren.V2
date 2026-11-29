@@ -1,0 +1,22 @@
+SPORTTRACK – VOLLEDIG PAKKET MET STARTANIMATIEFIX
+
+Deze versie lost het probleem op waarbij SportTrack op het opstartscherm/logo blijft hangen.
+Het opstartscherm verdwijnt nu automatisch via CSS, ook als JavaScript een fout geeft.
+De dashboardcode, sportkampen en kampuitgaven blijven behouden.
+
+Upload ALLE bestanden uit deze ZIP naar de hoofdmap van je GitHub-repository:
+- index.html
+- sw.js
+- manifest.webmanifest
+- icon-192.png
+- icon-512.png
+
+De twee icon-bestanden zijn je bestaande SportTrack-logo's. Ze zijn niet opnieuw ontworpen.
+
+Na upload:
+1. Commit changes op GitHub.
+2. Wacht tot GitHub Pages klaar is.
+3. Sluit de app volledig en open opnieuw.
+4. Als de oude versie blijft laden: open de site in Chrome en vernieuw de pagina.
+
+Wis je browsergegevens of appgegevens niet; zo blijven lokaal opgeslagen gegevens behouden.
